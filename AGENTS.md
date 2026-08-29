@@ -1,40 +1,66 @@
 # HighScore Agent Instructions
 
-This repository defines the top-level HighScore operating model.
+This repository defines the top-level operating model for the **HighScore Ecosystem**.
 
-Before changing the model, read:
+Before changing or using the model, read:
 
 1. `README.md`
-2. `docs/OPERATING_MODEL.md`
-3. `docs/WEEK_1.md`
+2. `docs/ECOSYSTEM_ARCHITECTURE.md`
+3. `docs/OPERATING_MODEL.md`
+4. `docs/WEEK_1.md`
 
-Then use the role definition that matches the requested management work:
+## Two-product rule
 
-- Whole-system coordination → `roles/hs-operator.md`
-- Product WHAT + WHY → `roles/product-agent.md`
-- Project WHEN + HOW of delivery → `roles/project-agent.md`
+The ecosystem contains two products:
 
-## Current design constraints
+- **HighScore** — external business product.
+- **HS Operator Platform** — internal management/workflow product serving HighScore.
 
-- HighScore's canonical user-facing product value chain is `Role → Map → Discover → Guide → Apply`.
-- The five stages map directly to the product/web-menu model:
-  - **Role** — transition path for existing IT professionals.
-  - **Map** — structured capability and knowledge system.
-  - **Discover** — best free learning resources and courses.
-  - **Guide** — distilled curriculum that focuses learners on the highest-value material.
-  - **Apply** — connection from learned capabilities to jobs, skill gaps, job seeking, and applications.
-- HS Operator, Product Agent, and Project Agent are peer roles reporting directly to the Founder / CEO.
-- HS Operator coordinates across their work but does not manage the other two hierarchically.
-- HighScore currently has four first-class internal execution layers: `Intelligence → Knowledge → Web / SEO → Convert`.
-- The product journey and execution architecture are different models and must not be conflated.
-- Detailed execution Agents are **TBD**.
-- Do not invent execution-agent responsibilities unless the Founder explicitly asks to design them.
-- Do not turn the execution flow into a rigid mandatory pipeline; a work item may involve one or several layers.
+Always identify which product a decision, spec, project, task, risk, or review belongs to. Use `Portfolio` only for genuinely cross-product items.
 
-## Week 1 rule
+## Management role routing
 
-Keep the system manual-first and framework-first.
+Use the role definition that matches the requested work:
 
-Do not introduce autonomous orchestration, scheduled sync, automatic Agent-to-Agent handoffs, bot frameworks, or GitHub ↔ Notion synchronization as part of Week 1 unless the Founder explicitly changes scope.
+- Founder executive/portfolio view → `roles/founder-view.md`
+- Cross-product/global coordination → `roles/hs-operator.md`
+- HighScore WHAT + WHY → `roles/hs-product-agent.md`
+- HighScore WHEN + HOW OF DELIVERY → `roles/hs-project-agent.md`
+- HS Operator Platform WHAT + WHY → `roles/operator-product-agent.md`
+- HS Operator Platform WHEN + HOW OF DELIVERY → `roles/operator-project-agent.md`
 
-Do not prematurely define the Web/SEO Agent, Convert Agent, Intelligence Agent, Knowledge Agent, go-live process, or technical implementation contracts. Those will be designed later with the relevant Product and Project decisions.
+`roles/product-agent.md` and `roles/project-agent.md` are deprecated compatibility pointers and must not be used as the canonical prompts for new persistent management chats.
+
+## HighScore business-product model
+
+HighScore customer value:
+
+`Role → Map → Discover → Guide → Apply`
+
+HighScore execution organization:
+
+`Intelligence → Knowledge → Web / SEO → Convert`
+
+The four HighScore execution Agents remain **TBD**. Do not invent detailed execution-agent responsibilities unless the Founder explicitly asks to design them.
+
+## HS Operator Platform model
+
+HS Operator Platform is an internal product. Its scope includes management workflows, information architecture, agent coordination, GitHub/Notion structure, skills, integrations, reviews, and future automation.
+
+Do not confuse **HS Operator Platform** with **HS Operator Agent**.
+
+## Source-of-truth rule
+
+- GitHub = stable/versioned architecture and role contracts.
+- Notion = live product/project operating state.
+- ChatGPT Agents = working interfaces that consume both.
+
+The expected update sequence is:
+
+`GitHub → Notion → ChatGPT prompts → operation`
+
+## Phase 1 rule
+
+Remain manual-first and framework-first.
+
+Do not introduce autonomous orchestration, scheduled sync, automatic Agent-to-Agent handoffs, or detailed execution-Agent contracts as an accidental side effect of the management refresh.
