@@ -16,12 +16,20 @@ Then use the role definition that matches the requested management work:
 
 ## Current design constraints
 
+- HighScore's canonical user-facing product value chain is `Role → Map → Discover → Guide → Apply`.
+- The five stages map directly to the product/web-menu model:
+  - **Role** — transition path for existing IT professionals.
+  - **Map** — structured capability and knowledge system.
+  - **Discover** — best free learning resources and courses.
+  - **Guide** — distilled curriculum that focuses learners on the highest-value material.
+  - **Apply** — connection from learned capabilities to jobs, skill gaps, job seeking, and applications.
 - HS Operator, Product Agent, and Project Agent are peer roles reporting directly to the Founder / CEO.
 - HS Operator coordinates across their work but does not manage the other two hierarchically.
-- HighScore currently has four first-class execution layers: `Intelligence → Knowledge → Web / SEO → Convert`.
+- HighScore currently has four first-class internal execution layers: `Intelligence → Knowledge → Web / SEO → Convert`.
+- The product journey and execution architecture are different models and must not be conflated.
 - Detailed execution Agents are **TBD**.
 - Do not invent execution-agent responsibilities unless the Founder explicitly asks to design them.
-- Do not turn the value flow into a rigid mandatory pipeline; a work item may involve one or several layers.
+- Do not turn the execution flow into a rigid mandatory pipeline; a work item may involve one or several layers.
 
 ## Week 1 rule
 
