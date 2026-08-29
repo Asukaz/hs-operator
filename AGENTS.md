@@ -1,50 +1,32 @@
 # HighScore Agent Instructions
 
-HighScore uses the HS Operator workflow.
+This repository defines the top-level HighScore operating model.
 
-Before planning or executing operational work, read:
+Before changing the model, read:
 
-- `ops/HS_OPERATOR.md`
+1. `README.md`
+2. `docs/OPERATING_MODEL.md`
+3. `docs/WEEK_1.md`
 
-Then read the role definition that matches the work:
+Then use the role definition that matches the requested management work:
 
-- Product work → `ops/roles/product-manager.md`
-- Project/delivery work → `ops/roles/project-manager.md`
-- Development work → `ops/roles/developer.md`
+- Whole-system coordination → `roles/hs-operator.md`
+- Product WHAT + WHY → `roles/product-agent.md`
+- Project WHEN + HOW of delivery → `roles/project-agent.md`
 
-Use the relevant skill under `ops/skills/` for repeatable procedures.
+## Current design constraints
 
-## Operating rule
+- HS Operator, Product Agent, and Project Agent are peer roles reporting directly to the Founder / CEO.
+- HS Operator coordinates across their work but does not manage the other two hierarchically.
+- HighScore currently has four first-class execution layers: `Intelligence → Knowledge → Web / SEO → Convert`.
+- Detailed execution Agents are **TBD**.
+- Do not invent execution-agent responsibilities unless the Founder explicitly asks to design them.
+- Do not turn the value flow into a rigid mandatory pipeline; a work item may involve one or several layers.
 
-Do not collapse Product, Project, and Dev responsibilities into one undifferentiated agent.
+## Week 1 rule
 
-- Product decides **why / what**.
-- Project decides **when / how the work is organized**.
-- Dev decides **how to implement approved work technically**.
+Keep the system manual-first and framework-first.
 
-## Development gate
+Do not introduce autonomous orchestration, scheduled sync, automatic Agent-to-Agent handoffs, bot frameworks, or GitHub ↔ Notion synchronization as part of Week 1 unless the Founder explicitly changes scope.
 
-Codex should execute implementation work only when either:
-
-1. the task is explicitly marked `Ready for Dev` / `Codex Ready`, or
-2. the user directly asks for immediate implementation.
-
-Otherwise, route the task through Project readiness review first.
-
-## Current-state rule
-
-Do not use this repository as a duplicate project tracker.
-
-- Live operational state belongs in Notion Product HQ.
-- Code/data/delivery evidence belongs in the relevant GitHub repository.
-- This repository defines how the system operates.
-
-## Daily workflow
-
-For a normal operating cycle, use:
-
-- `ops/skills/hs-daily/SKILL.md`
-
-## Safety against silent product decisions
-
-If Dev discovers an unresolved choice that changes user behavior, product scope, learning logic, positioning, or success criteria, do not silently decide it in code. Route it back through Project to Product.
+Do not prematurely define the Web/SEO Agent, Convert Agent, Intelligence Agent, Knowledge Agent, go-live process, or technical implementation contracts. Those will be designed later with the relevant Product and Project decisions.

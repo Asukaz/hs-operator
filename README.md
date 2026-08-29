@@ -1,69 +1,77 @@
 # HS Operator
 
-HS Operator is the operating-system layer for HighScore's virtual product team.
+`hs-operator` defines the top-level operating model for HighScore.
 
-It does **not** replace Notion, GitHub, ChatGPT, Grok/X, or Codex. It defines how those systems and AI roles work together.
+HighScore is primarily an **AI learning product for technically experienced learners who want to build with AI**.
 
-## Core model
+Its core value is:
 
-```text
-Signals (X / Grok / Web / Manual)
-              ↓
-          Notion HQ
-              ↓
-        Product Agent
-              ↓ approved decision
-        Project Agent
-              ↓ ready for dev
-          Codex / Dev
-              ↓
-            GitHub
-              ↓
-         highscore.ai
-              ↓
-           Metrics
-              └────→ Product
+1. Build a complete AI engineering skill map.
+2. Help learners find the best learning resources without wasting time.
+
+## Week 1 operating model
+
+```mermaid
+flowchart TB
+    CEO[Founder / CEO]
+
+    OP[HS Operator\nWhole-system coordination]
+    PA[Product Agent\nWHAT + WHY]
+    PJ[Project Agent\nWHEN + HOW of delivery]
+
+    CEO --> OP
+    CEO --> PA
+    CEO --> PJ
+
+    OP <--> PA
+    OP <--> PJ
+    PA <--> PJ
+
+    subgraph EXEC[HighScore execution system]
+      I[Intelligence]
+      K[Knowledge]
+      W[Web / SEO]
+      C[Convert]
+      I --> K --> W --> C
+    end
+
+    OP -. coordinates global view .-> EXEC
+    PA -. clarifies product direction .-> EXEC
+    PJ -. plans delivery .-> EXEC
 ```
 
-## Source-of-truth boundaries
+The three management roles are **peers**. HS Operator coordinates across the system but does not manage Product Agent or Project Agent hierarchically.
 
-- **Notion** — live operational state: roadmap, tasks, decisions, snapshots, and later signals/releases/metrics.
-- **HS Operator** — workflow rules: roles, sequencing, gates, and reusable procedures.
-- **GitHub** — code, production data, commits, pull requests, and delivery evidence.
-- **ChatGPT** — Product and Project management runtime.
-- **Codex** — development runtime.
-- **Grok/X** — signal collection, not product decision-making.
+The execution layers are first-class parts of HighScore, but their detailed execution Agents are **TBD**.
 
-## Repository layout
+The normal value flow is:
+
+`Intelligence → Knowledge → Web / SEO → Convert`
+
+This is a useful model, not a rigid mandatory pipeline. A work item may involve one or several layers.
+
+## Repository structure
 
 ```text
+README.md
 AGENTS.md
-ops/
-  HS_OPERATOR.md
-  NOTION_SCHEMA.md
-  roles/
-    product-manager.md
-    project-manager.md
-    developer.md
-  skills/
-    hs-daily/SKILL.md
-    product-scan/SKILL.md
-    product-review/SKILL.md
-    project-sync/SKILL.md
-    weekly-review/SKILL.md
-    dev-task/SKILL.md
-    release-sync/SKILL.md
-integrations/
-  notion/README.md
-  github/README.md
-  grok/README.md
-  codex/README.md
+roles/
+  hs-operator.md
+  product-agent.md
+  project-agent.md
+docs/
+  OPERATING_MODEL.md
+  WEEK_1.md
 ```
 
-## v0.1 rule
+## Week 1 principle
 
-Start human-readable and deterministic where possible. Do not build a bot framework, message bus, or autonomous multi-agent runtime yet. First prove the Product → Project → Dev loop using real HighScore work.
+Define the management framework before automating it.
 
-## Daily entry point
+Week 1 deliberately avoids detailed execution-agent design, autonomous Agent-to-Agent workflows, scheduled orchestration, automatic GitHub ↔ Notion synchronization, and premature implementation contracts.
 
-Use the `hs-daily` skill to run the operating cycle. Codex should treat `AGENTS.md` as the repository entry point and only execute implementation work that satisfies the Developer role's readiness rules.
+See:
+
+- [`docs/OPERATING_MODEL.md`](docs/OPERATING_MODEL.md) — the system-level model and boundaries.
+- [`docs/WEEK_1.md`](docs/WEEK_1.md) — the current framework phase and non-goals.
+- [`roles/`](roles/) — the three ChatGPT role definitions.
