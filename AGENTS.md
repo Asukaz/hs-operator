@@ -8,6 +8,7 @@ Before changing or using the model, read:
 2. `docs/ECOSYSTEM_ARCHITECTURE.md`
 3. `docs/OPERATING_MODEL.md`
 4. `docs/WEEK_1.md`
+5. `docs/DESIGN_REFERENCES.md` when external inspiration/context is relevant
 
 ## Two-product rule
 
@@ -37,9 +38,32 @@ HighScore customer value:
 
 `Role → Map → Discover → Guide → Apply`
 
-HighScore execution organization:
+HighScore uses one shared GitHub-backed knowledge/data foundation across web and social surfaces.
+
+Its two primary traffic engines are:
+
+- **Structured Guide** — SEO-first, durable, structured, primarily Web / SEO.
+- **Living Guide** — social-first, frequent, timely, interactive, primarily Convert/social distribution.
+
+These are not separate content silos. Content reuse and crossover are intentional in both directions.
+
+HighScore execution organization retains the shorthand:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
+
+Do **not** interpret this as a rigid publishing pipeline. For traffic/content work, the more accurate dependency is:
+
+```text
+Intelligence
+    ↓
+Knowledge
+  ↙     ↘
+Web/SEO  Convert
+  ↘     ↙
+feedback / signals
+```
+
+Web / SEO and Convert may both consume Knowledge directly.
 
 The four HighScore execution Agents remain **TBD**. Do not invent detailed execution-agent responsibilities unless the Founder explicitly asks to design them.
 
@@ -51,7 +75,7 @@ Do not confuse **HS Operator Platform** with **HS Operator Agent**.
 
 ## Source-of-truth rule
 
-- GitHub = stable/versioned architecture and role contracts.
+- GitHub = stable/versioned architecture and role contracts; also canonical structured HighScore data/knowledge where appropriate.
 - Notion = live product/project operating state.
 - ChatGPT Agents = working interfaces that consume both.
 
