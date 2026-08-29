@@ -17,19 +17,104 @@ The canonical customer value chain is:
 
 1. **Role** — design a transition path from an existing IT background to suitable target roles.
 2. **Map** — provide a structured capability and knowledge system.
-3. **Discover** — find and curate the best free learning resources and courses.
+3. **Discover** — find, curate, and contextualize the best free learning resources and courses.
 4. **Guide** — distill the highest-value material so learners can focus on what matters instead of spending hundreds of hours starting from zero.
 5. **Apply** — connect acquired capabilities to job requirements, skill gaps, job seeking, and job applications.
 
-HighScore is not only a website. Web, X, LinkedIn, video, and future channels are product/distribution surfaces through which HighScore value can reach users.
+These are product capabilities, not merely five website pages.
+
+HighScore is not only a website. Web, X, LinkedIn, video, and future channels are product/distribution surfaces through which HighScore value reaches users.
+
+### Shared knowledge foundation
+
+HighScore should avoid separate content silos for web and social.
+
+The canonical product/data foundation is a reusable **GitHub-backed knowledge layer** containing structured and distilled assets such as:
+
+- roles and transition paths;
+- capability maps and knowledge topics;
+- courses and learning resources;
+- source/evidence metadata;
+- distilled explanations and recommendations;
+- role/resource/capability mappings;
+- job and skill-demand signals where relevant.
+
+Web lessons, SEO pages, social posts, video, and future surfaces can consume the same underlying knowledge and package it differently.
+
+### Two primary traffic engines
+
+HighScore uses two complementary guide/publishing modes.
+
+#### Structured Guide — SEO-first
+
+The Structured Guide is primarily optimized for durable search acquisition and structured learning navigation.
+
+Typical outputs include:
+
+- role and transition guides;
+- capability pages;
+- lesson pages;
+- learning paths;
+- course/resource comparisons;
+- evergreen explainers.
+
+Its primary characteristics are **structured, persistent, navigable, internally linked, and SEO-friendly**.
+
+#### Living Guide — social-first
+
+The Living Guide is primarily optimized for freshness, reach, interaction, and ongoing interpretation.
+
+Typical outputs include:
+
+- X posts and threads;
+- LinkedIn posts/carousels;
+- short video;
+- hot-topic analysis;
+- new-course/resource commentary;
+- timely distilled insights.
+
+Its primary characteristics are **frequent, timely, opinionated, practical, and interactive**.
+
+These are traffic/presentation strategies, not hard content boundaries.
+
+Structured content may be repackaged for social. Living Guide insights may later enrich web lessons, Discover entries, or evergreen guides. Content crossover is intentional because both modes share the same underlying HighScore knowledge foundation.
 
 ### HighScore execution system
 
-HighScore is operated through four first-class execution areas that are expected to become dedicated execution Agents:
+HighScore retains four first-class execution areas that are expected to become dedicated execution Agents:
+
+- **Intelligence** — identify external signals, opportunities, new resources, market changes, and useful source material.
+- **Knowledge** — validate, structure, classify, map, and distill those signals into reusable HighScore knowledge assets.
+- **Web / SEO** — turn relevant knowledge into the structured web product and SEO-oriented experiences.
+- **Convert** — turn relevant knowledge into social/content distribution, video, campaigns, conversion, and outcome-oriented work.
+
+The historical shorthand remains useful:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
-Their detailed Agent contracts remain **TBD**.
+But it is **not a rigid mandatory publication pipeline**.
+
+A more accurate dependency model is:
+
+```mermaid
+flowchart TB
+    I[Intelligence]
+    K[Knowledge]
+    W[Web / SEO\nStructured Guide]
+    C[Convert\nLiving Guide / Distribution]
+    S[Audience / Product Signals]
+
+    I --> K
+    K --> W
+    K --> C
+    W --> S
+    C --> S
+    S --> I
+```
+
+Web / SEO and Convert can both consume Knowledge directly, and feedback from either surface can feed back into Intelligence and Knowledge.
+
+Detailed execution-Agent contracts remain **TBD**.
 
 ## Product B — HS Operator Platform
 
@@ -41,7 +126,7 @@ The platform should not be confused with the **HS Operator Agent**, which is one
 
 ## Management team
 
-The target ChatGPT management model contains six persistent roles:
+The target ChatGPT management model contains six persistent roles.
 
 ### Portfolio layer
 
@@ -60,7 +145,7 @@ The target ChatGPT management model contains six persistent roles:
 
 The Founder / CEO remains the ultimate decision-maker.
 
-## Architecture
+## Ecosystem architecture
 
 ```mermaid
 flowchart TB
@@ -77,10 +162,14 @@ flowchart TB
       HJ[HS Project Agent]
       I[Intelligence Agent — TBD]
       K[Knowledge Agent — TBD]
-      W[Web / SEO Agent — TBD]
-      C[Convert Agent — TBD]
+      W[Web / SEO Agent — TBD\nStructured Guide / SEO]
+      C[Convert Agent — TBD\nLiving Guide / Social / Conversion]
       HP <--> HJ
-      I --> K --> W --> C
+      I --> K
+      K --> W
+      K --> C
+      W -. signals .-> I
+      C -. signals .-> I
     end
 
     subgraph OPP[Product B — HS Operator Platform]
@@ -102,13 +191,29 @@ flowchart TB
 
 ## Source-of-truth model
 
-- **GitHub** — stable/versioned architecture, role contracts, operating principles, and implementation artifacts.
+- **GitHub** — stable/versioned architecture, role contracts, operating principles, design-reference mapping, and implementation artifacts.
 - **Notion** — live product state, product specs, projects, tasks, weekly plans, reviews, decisions, risks, and current operating status.
 - **ChatGPT management agents** — working interfaces that use the GitHub contracts and current Notion state.
 
 The intended refresh sequence is:
 
 `GitHub architecture → Notion operating data → ChatGPT agent prompts → operation`
+
+## Design inspirations
+
+HighScore and HS Operator are original products, but several external projects/products are useful design references for specific mechanisms.
+
+Examples include:
+
+- Obsidian-Operator — HS Operator workflow/operating-system inspiration;
+- OpenAlternative — structured collection and browsing inspiration;
+- AIHOT — high-frequency discovery/intelligence inspiration;
+- Xiaohu — Discover + editorial distillation inspiration;
+- xueai.app — Structured Guide / persistent web-learning presentation inspiration;
+- Gary Chen — Living Guide / social-first ongoing distillation inspiration;
+- ShipAny and Li Zheng / Superlinear — future monetization-model references.
+
+See [`docs/DESIGN_REFERENCES.md`](docs/DESIGN_REFERENCES.md) for the detailed mapping. These are references, not specifications to copy.
 
 ## Repository structure
 
@@ -126,6 +231,7 @@ roles/
   project-agent.md          # deprecated compatibility pointer
 docs/
   ECOSYSTEM_ARCHITECTURE.md
+  DESIGN_REFERENCES.md
   OPERATING_MODEL.md
   CHATGPT_AGENT_SETUP.md
   WEEK_1.md
