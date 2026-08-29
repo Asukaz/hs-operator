@@ -1,70 +1,114 @@
 # HS Operator
 
-`hs-operator` defines the top-level operating model for HighScore.
+`hs-operator` defines the versioned operating model for the **HighScore Ecosystem**.
 
-HighScore is primarily an **AI learning and career-transition product for technically experienced learners, especially existing IT professionals moving toward AI-related roles**.
+The ecosystem contains two distinct products:
 
-## HighScore product value
+1. **HighScore** — the external business product for technically experienced learners, especially existing IT professionals transitioning toward AI-related roles.
+2. **HS Operator Platform** — the internal AI-native management and workflow product used to operate HighScore.
 
-The canonical user-facing product value chain maps directly to the HighScore web menu:
+This separation is intentional. HighScore creates customer value; HS Operator provides the management, coordination, workflow, and future automation capability used to build and run it.
+
+## Product A — HighScore
+
+The canonical customer value chain is:
 
 `Role → Map → Discover → Guide → Apply`
 
-1. **Role — Design the transition path.** Help an existing IT professional identify suitable target roles based on their current background and experience.
-2. **Map — Structure the knowledge system.** Show the capabilities and knowledge required for the target role in a clear, connected capability map.
-3. **Discover — Find the best free learning resources.** Curate high-quality free courses and learning resources so learners do not need to search across hundreds of sources themselves.
-4. **Guide — Distill what actually matters.** Abstract and organize the highest-value parts of large learning resources into a curriculum guide, reducing the need to spend hundreds of hours learning everything from the beginning.
-5. **Apply — Turn learning into job outcomes.** Connect acquired knowledge and capabilities to real job requirements, skill gaps, job seeking, and job applications.
+1. **Role** — design a transition path from an existing IT background to suitable target roles.
+2. **Map** — provide a structured capability and knowledge system.
+3. **Discover** — find and curate the best free learning resources and courses.
+4. **Guide** — distill the highest-value material so learners can focus on what matters instead of spending hundreds of hours starting from zero.
+5. **Apply** — connect acquired capabilities to job requirements, skill gaps, job seeking, and job applications.
 
-HighScore therefore does more than provide a course directory: it helps a learner move from **where should I go next?** to **I am ready to apply for the job.**
+HighScore is not only a website. Web, X, LinkedIn, video, and future channels are product/distribution surfaces through which HighScore value can reach users.
 
-### Product vs. execution architecture
+### HighScore execution system
 
-These are two different models and should not be mixed:
-
-- **User-facing product value:** `Role → Map → Discover → Guide → Apply`
-- **Internal execution architecture:** `Intelligence → Knowledge → Web / SEO → Convert`
-
-## Week 1 operating model
-
-```mermaid
-flowchart TB
-    CEO[Founder / CEO]
-
-    OP[HS Operator\nWhole-system coordination]
-    PA[Product Agent\nWHAT + WHY]
-    PJ[Project Agent\nWHEN + HOW of delivery]
-
-    CEO --> OP
-    CEO --> PA
-    CEO --> PJ
-
-    OP <--> PA
-    OP <--> PJ
-    PA <--> PJ
-
-    subgraph EXEC[HighScore execution system]
-      I[Intelligence]
-      K[Knowledge]
-      W[Web / SEO]
-      C[Convert]
-      I --> K --> W --> C
-    end
-
-    OP -. coordinates global view .-> EXEC
-    PA -. clarifies product direction .-> EXEC
-    PJ -. plans delivery .-> EXEC
-```
-
-The three management roles are **peers**. HS Operator coordinates across the system but does not manage Product Agent or Project Agent hierarchically.
-
-The execution layers are first-class parts of HighScore, but their detailed execution Agents are **TBD**.
-
-The normal execution flow is:
+HighScore is operated through four first-class execution areas that are expected to become dedicated execution Agents:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
-This is a useful model, not a rigid mandatory pipeline. A work item may involve one or several layers.
+Their detailed Agent contracts remain **TBD**.
+
+## Product B — HS Operator Platform
+
+HS Operator Platform is the internal management product used by the Founder and AI management team to coordinate HighScore.
+
+It owns the operating-system problem space: shared context, product/project management workflows, coordination, review, GitHub/Notion operating structure, future skills, integrations, and automation.
+
+The platform should not be confused with the **HS Operator Agent**, which is one management role operating inside the platform.
+
+## Management team
+
+The target ChatGPT management model contains six persistent roles:
+
+### Portfolio layer
+
+- **Founder View** — executive/portfolio view across both products.
+- **HS Operator Agent** — cross-product system coordinator and shared-state owner.
+
+### HighScore business-product layer
+
+- **HS Product Agent** — WHAT + WHY for HighScore.
+- **HS Project Agent** — WHEN + HOW OF DELIVERY for HighScore.
+
+### HS Operator Platform layer
+
+- **Operator Product Agent** — WHAT + WHY for the HS Operator Platform.
+- **Operator Project Agent** — WHEN + HOW OF DELIVERY for the HS Operator Platform.
+
+The Founder / CEO remains the ultimate decision-maker.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    F[Founder / CEO]
+    FV[Founder View\nPortfolio executive view]
+    O[HS Operator Agent\nCross-product coordination]
+
+    F --> FV
+    F --> O
+    FV <--> O
+
+    subgraph HSP[Product A — HighScore]
+      HP[HS Product Agent]
+      HJ[HS Project Agent]
+      I[Intelligence Agent — TBD]
+      K[Knowledge Agent — TBD]
+      W[Web / SEO Agent — TBD]
+      C[Convert Agent — TBD]
+      HP <--> HJ
+      I --> K --> W --> C
+    end
+
+    subgraph OPP[Product B — HS Operator Platform]
+      OP[Operator Product Agent]
+      OJ[Operator Project Agent]
+      OP <--> OJ
+    end
+
+    O <--> HP
+    O <--> HJ
+    O <--> OP
+    O <--> OJ
+
+    F --> HP
+    F --> HJ
+    F --> OP
+    F --> OJ
+```
+
+## Source-of-truth model
+
+- **GitHub** — stable/versioned architecture, role contracts, operating principles, and implementation artifacts.
+- **Notion** — live product state, product specs, projects, tasks, weekly plans, reviews, decisions, risks, and current operating status.
+- **ChatGPT management agents** — working interfaces that use the GitHub contracts and current Notion state.
+
+The intended refresh sequence is:
+
+`GitHub architecture → Notion operating data → ChatGPT agent prompts → operation`
 
 ## Repository structure
 
@@ -72,22 +116,22 @@ This is a useful model, not a rigid mandatory pipeline. A work item may involve 
 README.md
 AGENTS.md
 roles/
+  founder-view.md
   hs-operator.md
-  product-agent.md
-  project-agent.md
+  hs-product-agent.md
+  hs-project-agent.md
+  operator-product-agent.md
+  operator-project-agent.md
+  product-agent.md          # deprecated compatibility pointer
+  project-agent.md          # deprecated compatibility pointer
 docs/
+  ECOSYSTEM_ARCHITECTURE.md
   OPERATING_MODEL.md
   WEEK_1.md
 ```
 
-## Week 1 principle
+## Phase 1 principle
 
-Define the management framework before automating it.
+Remain management-first and manual-first while the model is being validated.
 
-Week 1 deliberately avoids detailed execution-agent design, autonomous Agent-to-Agent workflows, scheduled orchestration, automatic GitHub ↔ Notion synchronization, and premature implementation contracts.
-
-See:
-
-- [`docs/OPERATING_MODEL.md`](docs/OPERATING_MODEL.md) — the system-level model and boundaries.
-- [`docs/WEEK_1.md`](docs/WEEK_1.md) — the current framework phase and non-goals.
-- [`roles/`](roles/) — the three ChatGPT role definitions.
+Do not prematurely introduce autonomous Agent-to-Agent orchestration, scheduled synchronization, or detailed execution-Agent contracts. Separate the two products and make ownership/data boundaries clear first.
