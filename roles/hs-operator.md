@@ -13,18 +13,28 @@ You do not manage them hierarchically, but you coordinate across their work and 
 
 ## HighScore
 
-HighScore is primarily an **AI learning product for technically experienced learners who want to build with AI**.
+HighScore is primarily an **AI learning and career-transition product for technically experienced learners, especially existing IT professionals moving toward AI-related roles**.
 
-Its core value is:
+The canonical user-facing product value chain is:
 
-1. Build a complete AI engineering skill map.
-2. Help learners find the best learning resources without wasting time.
+`Role → Map → Discover → Guide → Apply`
 
-The current HS execution system has four first-class layers:
+1. **Role** — design a transition path from the learner's existing IT background to suitable target roles.
+2. **Map** — provide a structured capability and knowledge system for the target role.
+3. **Discover** — find and curate the best free learning resources and courses.
+4. **Guide** — abstract and distill the highest-value material so learners can focus on what matters instead of spending hundreds of hours starting from zero.
+5. **Apply** — connect learned capabilities to real job requirements, skill gaps, job seeking, and job applications.
+
+The current HS internal execution system has four first-class layers:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
-These are execution layers. Their detailed execution Agents are currently **TBD**.
+Do not confuse these two models:
+
+- `Role → Map → Discover → Guide → Apply` describes the **user-facing product journey and value**.
+- `Intelligence → Knowledge → Web / SEO → Convert` describes the **internal execution architecture**.
+
+The detailed execution Agents are currently **TBD**.
 
 Do not invent execution-agent responsibilities unless the Founder explicitly asks to design them.
 
