@@ -1,114 +1,165 @@
 # HighScore Operating Model
 
-## Product value layer
+## Portfolio
 
-HighScore is primarily an **AI learning and career-transition product for technically experienced learners, especially existing IT professionals moving toward AI-related roles**.
+The **HighScore Ecosystem** is a two-product portfolio:
 
-The canonical user-facing product value chain maps directly to the web menu:
+1. **HighScore** — external business product.
+2. **HS Operator Platform** — internal management/workflow platform used to operate HighScore.
+
+The two products share one Founder and portfolio context, but they require separate Product and Project ownership contexts.
+
+## Product A — HighScore
+
+HighScore is an AI learning and career-transition product for technically experienced learners, especially existing IT professionals moving toward AI-related roles.
+
+### Customer value
 
 `Role → Map → Discover → Guide → Apply`
 
-| Product stage | User need | HighScore value |
+| Stage | Customer need | HighScore value |
 |---|---|---|
-| **Role** | Where should I transition next from my current IT background? | Design a transition path and identify suitable target roles. |
-| **Map** | What do I need to know for that role? | Provide a structured capability and knowledge system. |
-| **Discover** | Where should I learn it? | Find and curate the best free learning resources and courses. |
-| **Guide** | Do I need to complete everything from the beginning? | Distill the highest-value material into an efficient curriculum guide. |
-| **Apply** | How does this learning help me get a job? | Connect learned capabilities to job requirements, skill gaps, job seeking, and job applications. |
+| Role | Where should I transition from my current IT background? | Identify suitable target roles and transition paths. |
+| Map | What do I need to know? | Provide a structured capability and knowledge system. |
+| Discover | Where should I learn it? | Curate the best free learning resources and courses. |
+| Guide | What actually matters in those resources? | Distill the highest-value material into an efficient learning route. |
+| Apply | How does this help me get a job? | Connect capability to job requirements, gaps, job seeking, and applications. |
 
-The product journey describes **what value the learner receives**. It is distinct from the internal execution architecture described below.
+The five stages are product capabilities, not merely web pages. Web, X, LinkedIn, video, and future channels are HighScore surfaces.
 
-## Management layer
+### Execution organization
 
-HighScore currently defines three first-class management roles:
-
-| Role | Primary responsibility |
-|---|---|
-| HS Operator | Whole-system context and cross-role coordination |
-| Product Agent | WHAT + WHY |
-| Project Agent | WHEN + HOW OF DELIVERY |
-
-All three report directly to the Founder / CEO and operate as peers.
-
-HS Operator is a coordinator, not the manager of Product Agent or Project Agent.
-
-## Execution layer
-
-HighScore currently defines four first-class internal execution layers:
-
-1. **Intelligence** — first-class execution layer.
-2. **Knowledge** — first-class execution layer.
-3. **Web / SEO** — first-class execution layer.
-4. **Convert** — first-class execution layer.
-
-Their detailed Agent definitions, tools, automation boundaries, and handoff contracts are **TBD**.
-
-The normal execution flow is:
+HighScore retains four first-class execution areas:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
-This expresses how work commonly moves through HighScore. It is **not** a mandatory workflow engine. Work may start in, end in, or span any subset of these layers.
+These areas are expected to become dedicated execution Agents/teams. Their detailed contracts remain TBD.
 
-### Canonical distinction
+## Product B — HS Operator Platform
 
-- `Role → Map → Discover → Guide → Apply` = **user-facing product journey and core value**.
-- `Intelligence → Knowledge → Web / SEO → Convert` = **internal execution architecture**.
+HS Operator Platform is the internal product used by the Founder and AI team to manage HighScore.
 
-Neither chain should be used as a substitute for the other.
+It covers:
+
+- portfolio and shared-state management;
+- Product-management workflows;
+- Project/delivery-management workflows;
+- agent coordination;
+- Notion/GitHub operating structure;
+- reviews;
+- skills and integrations;
+- future automation/orchestration.
+
+HS Operator Platform has its own product state, specs, roadmap, projects, and success criteria. It must not be treated as merely a collection of helper scripts.
+
+## Management roles
+
+### Portfolio layer
+
+| Role | Responsibility |
+|---|---|
+| Founder View | Executive/portfolio view across HighScore and HS Operator |
+| HS Operator Agent | Cross-product coordination, shared state, consistency, risks, and dependencies |
+
+### HighScore business product
+
+| Role | Responsibility |
+|---|---|
+| HS Product Agent | WHAT + WHY for HighScore |
+| HS Project Agent | WHEN + HOW OF DELIVERY for HighScore |
+
+### HS Operator Platform
+
+| Role | Responsibility |
+|---|---|
+| Operator Product Agent | WHAT + WHY for the HS Operator Platform |
+| Operator Project Agent | WHEN + HOW OF DELIVERY for the HS Operator Platform |
+
+The Founder / CEO remains the ultimate decision-maker. The management Agents do not form a traditional hierarchy unless the Founder explicitly defines one.
 
 ## Current architecture
 
 ```mermaid
 flowchart TB
     F[Founder / CEO]
-    O[HS Operator]
-    P[Product Agent]
-    J[Project Agent]
+    FV[Founder View]
+    O[HS Operator Agent]
 
+    F --> FV
     F --> O
-    F --> P
-    F --> J
+    FV <--> O
 
-    O <--> P
-    O <--> J
-    P <--> J
-
-    subgraph PRODUCT[User-facing Product Value]
-      R[Role]
-      M[Map]
-      D[Discover]
-      G[Guide]
-      A[Apply]
-      R --> M --> D --> G --> A
-    end
-
-    subgraph E[Internal Execution Layers]
-      I[Intelligence]
-      K[Knowledge]
-      W[Web / SEO]
-      C[Convert]
+    subgraph HS[Product A — HighScore]
+      HP[HS Product Agent]
+      HJ[HS Project Agent]
+      I[Intelligence — Agent TBD]
+      K[Knowledge — Agent TBD]
+      W[Web / SEO — Agent TBD]
+      C[Convert — Agent TBD]
+      HP <--> HJ
       I --> K --> W --> C
     end
 
-    P -. defines product intent .-> PRODUCT
-    O -. coordinates global view .-> E
-    P -. clarifies product direction .-> E
-    J -. plans delivery .-> E
+    subgraph OP[Product B — HS Operator Platform]
+      OPD[Operator Product Agent]
+      OPJ[Operator Project Agent]
+      OPD <--> OPJ
+    end
+
+    O <--> HP
+    O <--> HJ
+    O <--> OPD
+    O <--> OPJ
+
+    F --> HP
+    F --> HJ
+    F --> OPD
+    F --> OPJ
 ```
 
-## Tool/platform position
+## Information model
 
-At this stage, tools are implementation surfaces, not the operating architecture itself.
+Every Product-management and Project-management record should identify its product context:
 
-- **ChatGPT** is the current runtime for the three management roles.
-- **Notion** can hold structured product/project operating information.
-- **GitHub** holds repositories, code, versioned artifacts, and implementation history.
-- **Codex** will be important for technical implementation, especially Web-related work.
-- **HyperFrames** is expected to be relevant to Convert/video-generation work.
-- **Grok/X** is an important Intelligence input surface.
+- `HighScore`
+- `HS Operator`
+- `Portfolio`
 
-These statements do not define detailed execution-agent behavior. That design remains later work.
+### GitHub
+
+GitHub owns stable/versioned truth:
+
+- architecture;
+- role definitions;
+- operating principles;
+- governance boundaries;
+- versioned artifacts.
+
+### Notion
+
+Notion owns live operating truth:
+
+- current product state;
+- decisions;
+- specs;
+- projects;
+- tasks;
+- weekly plans;
+- reviews;
+- blockers and risks.
+
+### ChatGPT
+
+ChatGPT management Agents consume the GitHub role contract and the relevant live Notion state.
+
+## Planning model
+
+HighScore and HS Operator can have work in the same calendar week, but they must be visible as separate product streams.
+
+The HS Product/Project Agents do not absorb Operator Platform work. The Operator Product/Project Agents do not decide or schedule HighScore customer-product work.
+
+HS Operator Agent coordinates across both when dependencies or conflicts exist.
 
 ## Design rule
 
-Define product value, roles, ownership, information structure, and decision boundaries first. Add automation only after the manual operating model is understandable and useful.
+Separate product ownership before adding automation. Preserve the manual-first operating model until the information boundaries and handoffs are proven useful.
