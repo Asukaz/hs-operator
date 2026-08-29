@@ -1,85 +1,112 @@
-# Week 1 — Management Framework
+# Week 1 — HS Operator Platform Management Framework
+
+## Dates
+
+`2026-08-28 → 2026-09-03`
 
 ## Objective
 
-Establish the main HighScore operating framework without prematurely designing the detailed execution system.
+Establish the first usable management framework for the **HS Operator Platform** while preserving the HighScore business-product architecture and avoiding premature execution-agent automation.
 
-Week 1 is intentionally about the **top layer**.
+The work originally described as the general HighScore management framework is now classified more precisely as **HS Operator Platform Week 1**.
+
+## Portfolio clarification
+
+The HighScore Ecosystem contains two products:
+
+- **HighScore** — customer-facing business product.
+- **HS Operator Platform** — internal management/workflow platform serving HighScore.
+
+This Week 1 primarily concerns the second product.
 
 ## In scope
 
-### 1. Three ChatGPT management roles
+### 1. Management Agent architecture
 
-Set up and preserve three distinct role contexts:
+Refresh the ChatGPT management layer to six persistent contexts:
 
-- **HS Operator** — whole-system coordination.
-- **Product Agent** — WHAT + WHY.
-- **Project Agent** — WHEN + HOW OF DELIVERY.
+Portfolio:
+- Founder View
+- HS Operator Agent
 
-These are peer roles reporting directly to the Founder / CEO.
+HighScore:
+- HS Product Agent
+- HS Project Agent
 
-### 2. Canonical HighScore product value
+HS Operator Platform:
+- Operator Product Agent
+- Operator Project Agent
 
-Use the five-stage user-facing product journey as the canonical product model:
+### 2. Notion management model
+
+Make the live operating data two-product aware.
+
+Every relevant Product/Project record should identify:
+
+- `HighScore`
+- `HS Operator`
+- `Portfolio`
+
+Keep shared databases where practical, but provide product-specific filtered views.
+
+### 3. GitHub operating-model refresh
+
+Use GitHub as the versioned source of truth for:
+
+- two-product ecosystem architecture;
+- six management role contracts;
+- product ownership boundaries;
+- source-of-truth rules;
+- Phase 1 operating constraints.
+
+### 4. Preserve HighScore business-product model
+
+Customer value:
 
 `Role → Map → Discover → Guide → Apply`
 
-- **Role** — design a transition path for existing IT professionals.
-- **Map** — provide a structured capability and knowledge system.
-- **Discover** — curate the best free learning resources and courses.
-- **Guide** — distill the highest-value material into an efficient curriculum guide.
-- **Apply** — connect learned capabilities to job requirements, skill gaps, job seeking, and job applications.
-
-This product journey describes **what value the learner receives**.
-
-### 3. HighScore execution model
-
-Use four first-class internal execution layers:
+Execution organization:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
-This describes **how HighScore organizes execution**, not the user-facing product journey.
+The four HighScore execution Agent contracts remain TBD.
 
-Preserve this as the current system model while allowing individual work items to involve only the layers they actually need.
+### 5. Weekly planning discipline
 
-### 4. Product and project operating context
+Project management should support distinct weekly outcomes for both products, even when they share the same planning cycle.
 
-Product Agent should understand and preserve the current HighScore product design and use `Role → Map → Discover → Guide → Apply` as its canonical value chain.
+Example:
 
-Project Agent should establish a lightweight weekly planning discipline using concrete dates for real plans and identify which product stage a work item supports when relevant.
+```text
+2026-08-28 → 2026-09-03
 
-HS Operator should maintain the concise global picture and expose conflicts, gaps, dependencies, and drift across the system.
+HighScore
+- separate customer/business-product outcomes
 
-### 5. GitHub as the versioned operating-model repository
+HS Operator
+- management/platform outcomes
+```
 
-This repository stores the agreed framework and role definitions so the design is explicit and recoverable.
+## Deliberately out of scope
 
-## Deliberately out of scope for Week 1
-
-- detailed Intelligence Agent design;
-- detailed Knowledge Agent design;
-- detailed Web / SEO Agent design;
-- detailed Convert Agent design;
+- detailed Intelligence Agent contract;
+- detailed Knowledge Agent contract;
+- detailed Web / SEO Agent contract;
+- detailed Convert Agent contract;
 - autonomous multi-agent orchestration;
 - scheduled Agent-to-Agent workflows;
-- automatic Notion ↔ GitHub synchronization;
+- automatic GitHub ↔ Notion synchronization;
 - detailed Codex dispatch contracts;
 - detailed HyperFrames automation;
-- Web go-live workflow;
-- bot framework or message bus;
-- premature implementation-specific skills.
+- bot framework/message bus.
 
-The Web go-live process will be arranged later by Project Agent together with Product decisions. Codex and HyperFrames should be introduced when the relevant execution-layer design is intentionally addressed.
+## Success condition
 
-## Week 1 success condition
+At the end of this refresh, the Founder should be able to:
 
-At the end of Week 1, the Founder should be able to open three management chats and immediately know:
-
-1. which role owns a question;
-2. what each role may and may not decide;
-3. how `Role → Map → Discover → Guide → Apply` expresses the product's learner value;
-4. how `Intelligence → Knowledge → Web / SEO → Convert` expresses the internal execution architecture;
-5. which details are intentionally still TBD;
-6. where the shared operating model is documented.
-
-That is enough for the first week. Automation comes after the framework proves useful.
+1. clearly distinguish HighScore from HS Operator Platform;
+2. open six management ChatGPT contexts with non-overlapping product ownership;
+3. view Product/Project work in Notion by `HighScore`, `HS Operator`, or `Portfolio`;
+4. distinguish customer value from HighScore execution organization;
+5. recover the canonical architecture and role contracts from GitHub;
+6. continue using a manual-first workflow without premature automation.
