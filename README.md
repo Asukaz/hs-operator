@@ -127,6 +127,7 @@ roles/
 docs/
   ECOSYSTEM_ARCHITECTURE.md
   OPERATING_MODEL.md
+  CHATGPT_AGENT_SETUP.md
   WEEK_1.md
 ```
 
