@@ -25,6 +25,82 @@ HighScore's canonical customer value chain is:
 
 These are product capabilities, not merely web pages.
 
+### Shared knowledge/data foundation
+
+HighScore's website and social channels should not become separate sources of truth.
+
+The underlying HighScore knowledge/data layer is GitHub-backed and should contain reusable structured data and distilled knowledge such as:
+
+- roles and transition paths;
+- capabilities and knowledge topics;
+- courses and learning resources;
+- source evidence and metadata;
+- capability/resource mappings;
+- distilled explanations and recommendations;
+- important sections, prerequisites, what to skip, and why something matters;
+- job/skill signals where applicable.
+
+The core principle is:
+
+`Create/maintain knowledge once → render and distribute it through multiple surfaces.`
+
+Web lessons, SEO pages, X posts, LinkedIn posts, videos, and future surfaces may reuse or adapt the same underlying knowledge objects.
+
+### Two primary traffic engines
+
+HighScore uses two primary traffic/acquisition strategies built on the same knowledge foundation.
+
+#### Structured Guide — SEO-first
+
+The Structured Guide is optimized primarily for durable search and structured learning/navigation.
+
+Typical characteristics:
+
+- persistent web pages;
+- capability- and role-linked curriculum structure;
+- lessons, guides, comparisons, roadmaps, and resource pages;
+- strong internal linking and information architecture;
+- long-lived search discoverability;
+- SEO and future AI-search discoverability.
+
+Its primary surface is Web / SEO, but Structured Guide content may also be adapted into social posts, videos, newsletters, or other formats.
+
+#### Living Guide — social-first
+
+The Living Guide is optimized primarily for freshness, interpretation, frequency, reach, and interaction.
+
+Typical inputs include:
+
+- new courses/resources;
+- vendor/model/product updates;
+- new GitHub projects;
+- practitioner insights;
+- job-market signals;
+- important AI news or techniques.
+
+HighScore adds judgment and distillation: what changed, why it matters, which capability/role it affects, and what a learner should actually learn or do.
+
+Its primary surfaces are X, LinkedIn, video, and other social/distribution channels, but durable Living Guide insights may later be incorporated into web lessons, capability pages, Discover entries, or Structured Guide content.
+
+### Content crossover is intentional
+
+Structured Guide and Living Guide are **not separate content silos** and are **not defined by exclusive channels**.
+
+Examples of intentional crossover:
+
+- a durable lesson or roadmap can be repackaged into X, LinkedIn, or video;
+- a high-performing social insight can be expanded into an SEO lesson or guide;
+- distilled social content can enrich existing web lessons;
+- structured web data provides authority and depth for social publishing;
+- social feedback can reveal which structured content deserves expansion.
+
+The distinction is therefore primarily about **traffic strategy and publishing cadence**:
+
+- **Structured Guide** = SEO-first, durable, structured.
+- **Living Guide** = social-first, frequent, timely, interactive.
+
+Both consume the same HighScore knowledge/data foundation.
+
 ### Product surfaces
 
 HighScore can reach users through multiple surfaces:
@@ -47,9 +123,27 @@ HighScore retains four first-class execution areas:
 They are expected to become dedicated execution Agents/teams when deliberately designed.
 
 - **Intelligence** — external signals and opportunities.
-- **Knowledge** — validation, structure, classification, mapping, and reusable knowledge assets.
-- **Web / SEO** — customer-facing web product and search-oriented publishing/implementation.
-- **Convert** — social/content distribution, video, campaigns, conversion, and outcome-oriented work.
+- **Knowledge** — validation, structure, classification, mapping, distillation, and reusable knowledge assets.
+- **Web / SEO** — customer-facing web product, Structured Guide, search-oriented publishing, and implementation.
+- **Convert** — Living Guide, social/content distribution, video, campaigns, conversion, and outcome-oriented work.
+
+The chain above remains a useful simple value-flow shorthand, but the more accurate content dependency model is:
+
+```text
+                Intelligence
+                     │
+                     ▼
+                 Knowledge
+                  ↙       ↘
+         Web / SEO         Convert
+      Structured Guide   Living Guide
+                  ↘       ↙
+             feedback / signals
+                     │
+                     └────→ Intelligence / Knowledge
+```
+
+Web / SEO and Convert can therefore consume Knowledge in parallel; Convert is not required to wait for a Web publication, and Web can incorporate distilled insights first surfaced through social work.
 
 Detailed execution-agent contracts remain TBD in the current phase.
 
@@ -115,7 +209,7 @@ Founder / CEO
 
 **HS Product Agent**
 - owns WHAT + WHY for the HighScore business product;
-- owns customer, problem, value proposition, Role/Map/Discover/Guide/Apply, product priorities, and business-product success criteria.
+- owns customer, problem, value proposition, Role/Map/Discover/Guide/Apply, product priorities, traffic/content architecture, and business-product success criteria.
 
 **HS Project Agent**
 - owns WHEN + HOW OF DELIVERY for HighScore;
@@ -141,7 +235,8 @@ GitHub owns:
 - role contracts;
 - operating principles;
 - governance boundaries;
-- versioned technical/implementation artifacts.
+- versioned technical/implementation artifacts;
+- HighScore canonical structured product/knowledge data where appropriate.
 
 ### Notion — dynamic operating truth
 
@@ -186,7 +281,13 @@ HS Operator
 
 The Product Agent split and Project Agent split exist specifically to prevent the two products from collapsing into one mixed backlog.
 
-## 7. Phase boundary
+## 7. Design references
+
+External inspirations are documented separately in `docs/DESIGN_REFERENCES.md`.
+
+They are references for patterns and mechanisms, not definitions of HighScore or requirements to copy a particular product.
+
+## 8. Phase boundary
 
 Current management roles may be implemented now.
 
