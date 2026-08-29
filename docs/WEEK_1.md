@@ -18,23 +18,39 @@ Set up and preserve three distinct role contexts:
 
 These are peer roles reporting directly to the Founder / CEO.
 
-### 2. HighScore execution model
+### 2. Canonical HighScore product value
 
-Use four first-class execution layers:
+Use the five-stage user-facing product journey as the canonical product model:
+
+`Role → Map → Discover → Guide → Apply`
+
+- **Role** — design a transition path for existing IT professionals.
+- **Map** — provide a structured capability and knowledge system.
+- **Discover** — curate the best free learning resources and courses.
+- **Guide** — distill the highest-value material into an efficient curriculum guide.
+- **Apply** — connect learned capabilities to job requirements, skill gaps, job seeking, and job applications.
+
+This product journey describes **what value the learner receives**.
+
+### 3. HighScore execution model
+
+Use four first-class internal execution layers:
 
 `Intelligence → Knowledge → Web / SEO → Convert`
 
+This describes **how HighScore organizes execution**, not the user-facing product journey.
+
 Preserve this as the current system model while allowing individual work items to involve only the layers they actually need.
 
-### 3. Product and project operating context
+### 4. Product and project operating context
 
-Product Agent should understand and preserve the current HighScore product design.
+Product Agent should understand and preserve the current HighScore product design and use `Role → Map → Discover → Guide → Apply` as its canonical value chain.
 
-Project Agent should establish a lightweight weekly planning discipline using concrete dates for real plans.
+Project Agent should establish a lightweight weekly planning discipline using concrete dates for real plans and identify which product stage a work item supports when relevant.
 
 HS Operator should maintain the concise global picture and expose conflicts, gaps, dependencies, and drift across the system.
 
-### 4. GitHub as the versioned operating-model repository
+### 5. GitHub as the versioned operating-model repository
 
 This repository stores the agreed framework and role definitions so the design is explicit and recoverable.
 
@@ -61,8 +77,9 @@ At the end of Week 1, the Founder should be able to open three management chats 
 
 1. which role owns a question;
 2. what each role may and may not decide;
-3. how the four execution layers fit the HighScore product;
-4. which details are intentionally still TBD;
-5. where the shared operating model is documented.
+3. how `Role → Map → Discover → Guide → Apply` expresses the product's learner value;
+4. how `Intelligence → Knowledge → Web / SEO → Convert` expresses the internal execution architecture;
+5. which details are intentionally still TBD;
+6. where the shared operating model is documented.
 
 That is enough for the first week. Automation comes after the framework proves useful.
