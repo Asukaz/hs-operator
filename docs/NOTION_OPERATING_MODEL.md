@@ -25,6 +25,26 @@ Backend databases support these pages through filtered linked views. Backend dat
 
 ## Canonical databases
 
+### Accountability and responsibility
+
+Product Records, Projects, and Tasks separate human accountability from operational responsibility:
+
+- `Owner` — a Notion People field containing the accountable real person. AI agents and role names must never be stored in this field.
+- `Responsible Role` — a Notion select field identifying the management or execution role responsible for the current outcome or next action. It is an operating assignment, not a person, permission grant, or autonomous trigger.
+
+The initial `Responsible Role` values are:
+
+- `Founder / CEO`
+- `Founder View`
+- `HS Operator Agent`
+- `HS Product Agent`
+- `HS Project Agent`
+- `Operator Product Agent`
+- `Operator Project Agent`
+- `Codex`
+
+`Owner` and `Responsible Role` may differ. Set the role when responsibility is known. Leave `Owner` empty when no accountable person has been verified, and do not infer either field for historical records without evidence.
+
 ### 1. Contexts
 
 One record for each operating context:
@@ -48,7 +68,8 @@ Required fields:
 - `Status` — Proposed, Needs Decision, Approved/Current, Resolved, or Superseded
 - `Summary`
 - `Rationale`
-- `Owner`
+- `Owner` — People; accountable real person
+- `Responsible Role` — select; operational role responsible for the record
 - `Decision Date`
 - `Reference` — GitHub, implementation, evidence, or supporting source
 
@@ -62,7 +83,8 @@ Required fields:
 - `Context` — relation to Contexts
 - `Status` — Backlog, Planning, In Progress, Paused, Done, or Cancelled
 - `Dates`
-- `Owner`
+- `Owner` — People; accountable real person
+- `Responsible Role` — select; operational role responsible for delivery
 - `Outcome / Weekly Goal`
 - `Done Standard`
 - `Workstream`
@@ -85,7 +107,8 @@ Required fields:
 - `Status` — Not Started, In Progress, Blocked, or Done
 - `Due`
 - `Workstream`
-- `Owner`
+- `Owner` — People; accountable real person
+- `Responsible Role` — select; operational role responsible for execution
 - `Output / Evidence` — link or concise proof of completion
 
 `Project` and `Week` must never be stored only as copied text. A completed task must be auditable from its output, evidence, or referenced artifact.
@@ -183,7 +206,9 @@ Labels and formulas may improve presentation, but they must not replace these re
 4. Renaming a Project, Week, or Context must not break related records.
 5. Product-specific pages filter shared data; they do not create duplicate product silos.
 6. Portfolio is used only for genuinely cross-product items.
-7. Phase 1 remains manual-first: no automatic GitHub–Notion sync or autonomous Agent-to-Agent orchestration.
+7. `Owner` remains a People field and never contains an AI agent or role name.
+8. `Responsible Role` supports routing and visibility only; it does not initiate autonomous work.
+9. Phase 1 remains manual-first: no automatic GitHub–Notion sync or autonomous Agent-to-Agent orchestration.
 
 ## Migration rule
 
@@ -195,5 +220,15 @@ When repairing an earlier Notion setup:
 4. recreate the required filtered views on the stable front-door pages;
 5. verify every management Agent can follow its bindings;
 6. only then retire legacy containers and broken views.
+
+When introducing `Responsible Role`:
+
+1. add it as a select field to Product Records, Projects, and Tasks;
+2. use the canonical initial values defined above;
+3. preserve the existing `Owner` People fields and every existing person assignment;
+4. backfill active records only where the responsible role is supported by current evidence;
+5. leave ambiguous historical responsibility blank rather than guessing;
+6. verify that Task product scoping still resolves through Project → Context and does not depend on `Responsible Role`;
+7. expose the field in relevant operating views without using it as an automation trigger.
 
 Deleted legacy database URLs are migration sources only. They are never valid runtime bindings.
