@@ -2,13 +2,15 @@
 
 ## Dates
 
-`2026-08-28 → 2026-09-03`
+`2026-08-24 → 2026-08-30`
+
+Week 1 follows the approved Monday-to-Sunday planning cycle and uses absolute dates.
 
 ## Objective
 
 Establish the first usable management framework for the **HS Operator Platform** while preserving the HighScore business-product architecture and avoiding premature execution-agent automation.
 
-The work originally described as the general HighScore management framework is now classified more precisely as **HS Operator Platform Week 1**.
+The work originally described as the general HighScore management framework is classified more precisely as **HS Operator Platform Week 1**.
 
 ## Portfolio clarification
 
@@ -17,7 +19,7 @@ The HighScore Ecosystem contains two products:
 - **HighScore** — customer-facing business product.
 - **HS Operator Platform** — internal management/workflow platform serving HighScore.
 
-This Week 1 primarily concerns the second product.
+This Week 1 primarily concerns the second product, while the Week review remains capable of showing work across both products.
 
 ## In scope
 
@@ -39,15 +41,16 @@ HS Operator Platform:
 
 ### 2. Notion management model
 
-Make the live operating data two-product aware.
+Implement the relationship-backed model in [`NOTION_OPERATING_MODEL.md`](NOTION_OPERATING_MODEL.md).
 
-Every relevant Product/Project record should identify:
+Week 1 requires:
 
-- `HighScore`
-- `HS Operator`
-- `Portfolio`
-
-Keep shared databases where practical, but provide product-specific filtered views.
+- stable Founder, HighScore, and HS Operator front doors;
+- active canonical backend databases rather than deleted Archive containers;
+- real relations among Contexts, Product Records, Projects, Tasks, and Weeks;
+- product-filtered views over shared data;
+- one cross-product Week review of completed Tasks;
+- output/evidence for completed Tasks.
 
 ### 3. GitHub operating-model refresh
 
@@ -56,6 +59,7 @@ Use GitHub as the versioned source of truth for:
 - two-product ecosystem architecture;
 - six management role contracts;
 - product ownership boundaries;
+- the Notion information model;
 - source-of-truth rules;
 - Phase 1 operating constraints.
 
@@ -73,18 +77,19 @@ The four HighScore execution Agent contracts remain TBD.
 
 ### 5. Weekly planning discipline
 
-Project management should support distinct weekly outcomes for both products, even when they share the same planning cycle.
-
-Example:
+Project management supports distinct weekly outcomes for both products inside one shared Monday-to-Sunday Week.
 
 ```text
-2026-08-28 → 2026-09-03
+2026-08-24 → 2026-08-30
 
 HighScore
 - separate customer/business-product outcomes
 
 HS Operator
 - management/platform outcomes
+
+Portfolio review
+- all completed Tasks grouped by product context
 ```
 
 ## Deliberately out of scope
@@ -106,7 +111,10 @@ At the end of this refresh, the Founder should be able to:
 
 1. clearly distinguish HighScore from HS Operator Platform;
 2. open six management ChatGPT contexts with non-overlapping product ownership;
-3. view Product/Project work in Notion by `HighScore`, `HS Operator`, or `Portfolio`;
-4. distinguish customer value from HighScore execution organization;
-5. recover the canonical architecture and role contracts from GitHub;
-6. continue using a manual-first workflow without premature automation.
+3. open working Product and Projects views for both products;
+4. follow a Task to its real Project and Week relations;
+5. review all Week 1 completed Tasks across both products;
+6. verify completed Tasks through output/evidence links;
+7. recover the canonical architecture, role contracts, and Notion model from GitHub;
+8. confirm no runtime binding points to a deleted or archived database;
+9. continue using a manual-first workflow without premature automation.
