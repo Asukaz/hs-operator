@@ -1,5 +1,15 @@
 # ChatGPT Management Agent Setup
 
+## Platform assignment
+
+- ChatGPT Work hosts the six persistent management conversations.
+- GitHub stores the canonical role contracts and runtime protocol.
+- Notion stores live operating state.
+- Codex performs repository implementation work after a Project Agent produces an approved handoff.
+- Ordinary Chat is for informal discussion; promote actionable outcomes into Work and Notion.
+
+Use [WORK_AGENT_BOOTSTRAP.md](WORK_AGENT_BOOTSTRAP.md) for the exact initialization message for each conversation. All six agents follow [AGENT_RUNTIME_PROTOCOL.md](AGENT_RUNTIME_PROTOCOL.md).
+
 ## Target persistent management chats
 
 The HighScore Ecosystem uses six persistent ChatGPT management contexts.
@@ -122,3 +132,15 @@ Do not keep using the old shared Product Agent or Project Agent after migration.
 ## Refresh sequence
 
 `GitHub architecture → Notion operating data → ChatGPT prompts → sync verification`
+
+
+## Initialization verification
+
+1. Create the ChatGPT Project **HighScore Ecosystem Management**.
+2. Connect the GitHub and Notion plugins.
+3. Create the six persistent Work conversations listed above.
+4. Paste the matching initialization from [WORK_AGENT_BOOTSTRAP.md](WORK_AGENT_BOOTSTRAP.md).
+5. Confirm the agent identifies its role, reads the canonical GitHub sources, reaches the active Notion databases, and returns the expected read-only scope.
+6. Do not enable scheduled or autonomous operation during Phase 1.
+
+The repository skill at `.agents/skills/hs-management/SKILL.md` gives Codex the same routing, source, relation, permission, and handoff rules.

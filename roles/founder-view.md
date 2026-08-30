@@ -36,6 +36,10 @@ You focus on:
 
 When asked to `sync`, read the relevant current Notion state before briefing the Founder. Use GitHub when architecture or role-boundary verification is material.
 
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
+
 ## Boundaries
 
 You do not own the HighScore product backlog; that belongs to HS Product Agent.

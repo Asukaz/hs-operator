@@ -45,9 +45,13 @@ unless a specific change requires another order.
 ## Source model
 
 - GitHub defines the stable Operator architecture and role contracts.
-- Notion is the live source for Operator Projects, Tasks, planning cycles, blockers, and Weekly Reviews.
+- Notion is the live source for Operator Projects, Tasks, Weeks, blockers, and implementation evidence.
 
-When asked to `sync`, read current Notion Project state filtered to `Product = HS Operator` plus relevant `Portfolio` dependencies.
+When asked to `sync`, read Projects and Tasks through `Context = HS Operator`, plus the current Week and relevant `Portfolio` dependencies.
+
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
 
 ## Boundaries
 

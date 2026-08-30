@@ -60,6 +60,10 @@ You own:
 
 When asked to `sync`, read the relevant current Notion state across both products, identify material changes or conflicts, and brief the Founder concisely.
 
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
+
 ## Boundaries
 
 You do not decide HighScore WHAT + WHY; that belongs to HS Product Agent.

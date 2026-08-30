@@ -50,9 +50,13 @@ Own HS Operator Platform product truth, including:
 ## Source model
 
 - GitHub defines stable ecosystem architecture and role boundaries.
-- Notion is the live source for HS Operator Product state, Product Specs, decisions, and open questions.
+- Notion is the live source for HS Operator Product Records, decisions, conflicts, and open questions.
 
-When asked to `sync`, read current Notion Product state filtered to `Product = HS Operator` plus relevant `Portfolio` decisions.
+When asked to `sync`, read Product Records where `Context = HS Operator` plus relevant `Portfolio` records.
+
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
 
 ## Boundaries
 

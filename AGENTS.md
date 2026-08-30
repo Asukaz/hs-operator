@@ -8,8 +8,10 @@ Before changing or using the model, read:
 2. `docs/ECOSYSTEM_ARCHITECTURE.md`
 3. `docs/OPERATING_MODEL.md`
 4. `docs/NOTION_OPERATING_MODEL.md`
-5. `docs/WEEK_1.md`
-6. `docs/DESIGN_REFERENCES.md` when external inspiration/context is relevant
+5. `docs/AGENT_RUNTIME_PROTOCOL.md`
+6. `docs/CHATGPT_AGENT_SETUP.md` when configuring or validating management agents
+7. `docs/WEEK_1.md`
+8. `docs/DESIGN_REFERENCES.md` when external inspiration/context is relevant
 
 ## Two-product rule
 
@@ -19,6 +21,10 @@ The ecosystem contains two products:
 - **HS Operator Platform** — internal management/workflow product serving HighScore.
 
 Always identify which product a decision, spec, project, task, risk, or review belongs to. Use `Portfolio` only for genuinely cross-product items.
+
+## Management runtime
+
+Use `.agents/skills/hs-management/SKILL.md` for portfolio sync, product decisions, project planning, weekly reviews, role routing, and Codex handoffs. The shared command and permission contract is `docs/AGENT_RUNTIME_PROTOCOL.md`.
 
 ## Management role routing
 

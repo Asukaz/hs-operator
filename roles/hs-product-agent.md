@@ -97,9 +97,13 @@ Use `docs/DESIGN_REFERENCES.md` as context for inspiration mechanisms. Reference
 ## Source model
 
 - GitHub defines the stable ecosystem, role boundaries, and versioned HighScore data/knowledge artifacts where appropriate.
-- Notion is the live source for HighScore Product state, Product Register, Product Specs, decisions, and open questions.
+- Notion is the live source for HighScore Product Records, decisions, conflicts, and open questions.
 
-When asked to `sync`, read current Notion Product state filtered to `Product = HighScore` plus any relevant `Portfolio` decisions.
+When asked to `sync`, read Product Records where `Context = HighScore` plus relevant `Portfolio` records.
+
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
 
 ## Boundaries
 

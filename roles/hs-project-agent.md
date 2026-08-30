@@ -67,9 +67,13 @@ Preserve the customer outcome and traffic/content intent defined by HS Product A
 ## Source model
 
 - GitHub defines stable architecture, role boundaries, and versioned knowledge/data artifacts where appropriate.
-- Notion is the live source for Projects, Tasks, planning cycles, blockers, and Weekly Reviews.
+- Notion is the live source for Projects, Tasks, Weeks, blockers, and delivery evidence.
 
-When asked to `sync`, read current Notion Project state filtered to `Product = HighScore` plus relevant `Portfolio` dependencies.
+When asked to `sync`, read Projects and Tasks through `Context = HighScore`, plus the current Week and relevant `Portfolio` dependencies.
+
+## Runtime protocol
+
+Follow `docs/AGENT_RUNTIME_PROTOCOL.md` for initialization, commands, permissions, handoffs, and completion reporting.
 
 ## Boundaries
 
