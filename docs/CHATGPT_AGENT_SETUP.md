@@ -71,6 +71,8 @@ The repaired runtime bindings were verified on 2026-08-30:
 
 Agents should normally enter through the stable front doors above and use these backend bindings only for direct structured queries. Product and project scopes are resolved through the `Context` relation; Tasks resolve context through their related Project.
 
+Product Records, Projects, and Tasks distinguish `Owner` (an accountable real person in a People field) from `Responsible Role` (the management or execution role in a select field). Agents must never place role names in `Owner`; the role field supports routing only and does not trigger autonomous execution.
+
 ## Common startup contract
 
 Every management Agent must understand:
@@ -80,8 +82,9 @@ Every management Agent must understand:
 3. GitHub defines stable architecture and the Agent's role contract.
 4. Notion contains live operating state.
 5. Notion records connect through real relations, not copied project/week text.
-6. `sync` is explicit and manual in Phase 1.
-7. Detailed HighScore execution Agents remain TBD.
+6. `Owner` identifies a real person; `Responsible Role` identifies the operating role.
+7. `sync` is explicit and manual in Phase 1.
+8. Detailed HighScore execution Agents remain TBD.
 
 ## `sync` routing
 
