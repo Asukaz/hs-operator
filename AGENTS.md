@@ -7,8 +7,9 @@ Before changing or using the model, read:
 1. `README.md`
 2. `docs/ECOSYSTEM_ARCHITECTURE.md`
 3. `docs/OPERATING_MODEL.md`
-4. `docs/WEEK_1.md`
-5. `docs/DESIGN_REFERENCES.md` when external inspiration/context is relevant
+4. `docs/NOTION_OPERATING_MODEL.md`
+5. `docs/WEEK_1.md`
+6. `docs/DESIGN_REFERENCES.md` when external inspiration/context is relevant
 
 ## Two-product rule
 
@@ -76,7 +77,7 @@ Do not confuse **HS Operator Platform** with **HS Operator Agent**.
 ## Source-of-truth rule
 
 - GitHub = stable/versioned architecture and role contracts; also canonical structured HighScore data/knowledge where appropriate.
-- Notion = live product/project operating state.
+- Notion = live product/project operating state using the relationship model in `docs/NOTION_OPERATING_MODEL.md`.
 - ChatGPT Agents = working interfaces that consume both.
 
 The expected update sequence is:
