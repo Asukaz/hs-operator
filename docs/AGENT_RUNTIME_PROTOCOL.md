@@ -40,6 +40,7 @@ Treat approval as authorization only for the clearly described proposal. Apply t
 Prepare work for the next responsible role or Codex. A Codex handoff must contain:
 
 - Notion Task URL and Project;
+- destination `Responsible Role` and accountable `Owner`, when known;
 - target repository and branch policy;
 - objective and user outcome;
 - relevant Product Records or architecture references;
@@ -73,6 +74,15 @@ Compare an outcome with its acceptance criteria. Report pass, partial, or fail w
 - Task Context is inherited from Project; the retained legacy Product field is not authoritative.
 - A Week is the cross-product Monday-to-Sunday review lens.
 - Output / Evidence should identify the concrete artifact or decision that satisfies Done.
+
+## Accountability and role-routing invariants
+
+- `Owner` is a Notion People field for an accountable real person.
+- `Responsible Role` is a select field for the management or execution role responsible for the current outcome or next action.
+- Product Records, Projects, and Tasks carry both fields even when one is temporarily empty.
+- Never write an AI agent, ChatGPT conversation, or role name into `Owner`.
+- Do not guess historical assignments. Preserve existing person Owners and set Responsible Role only from current evidence.
+- Responsible Role supports routing and reporting; it does not authorize writes, trigger work, or create autonomous orchestration.
 
 ## Mutation and safety boundary
 
