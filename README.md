@@ -192,7 +192,7 @@ flowchart TB
 ## Source-of-truth model
 
 - **GitHub** — stable/versioned architecture, role contracts, operating principles, design-reference mapping, and implementation artifacts.
-- **Notion** — live product state, product specs, projects, tasks, weekly plans, reviews, decisions, risks, and current operating status.
+- **Notion** — live product state, projects, tasks, weekly cycles, decisions, risks, and current operating status, connected through the relation-backed model in [`docs/NOTION_OPERATING_MODEL.md`](docs/NOTION_OPERATING_MODEL.md).
 - **ChatGPT management agents** — working interfaces that use the GitHub contracts and current Notion state.
 
 The intended refresh sequence is:
@@ -233,6 +233,7 @@ docs/
   ECOSYSTEM_ARCHITECTURE.md
   DESIGN_REFERENCES.md
   OPERATING_MODEL.md
+  NOTION_OPERATING_MODEL.md
   CHATGPT_AGENT_SETUP.md
   WEEK_1.md
 ```
