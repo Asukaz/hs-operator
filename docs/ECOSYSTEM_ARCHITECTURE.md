@@ -249,11 +249,13 @@ Notion owns:
 - blockers/risks;
 - current operating status.
 
-Every Product/Project record should identify one of:
+Every Product/Project record must use a real relation to one operating context:
 
 - `HighScore`
 - `HS Operator`
 - `Portfolio`
+
+The canonical Notion databases, relations, and required views are defined in `docs/NOTION_OPERATING_MODEL.md`.
 
 ### ChatGPT — management interface
 
@@ -265,12 +267,12 @@ A common operating principle is:
 
 ## 6. Planning separation
 
-HighScore and HS Operator may share the same calendar week but must have distinguishable product goals.
+HighScore and HS Operator may share the same Monday-to-Sunday calendar Week but must have distinguishable product goals.
 
 Example:
 
 ```text
-2026-08-28 → 2026-09-03
+2026-08-24 → 2026-08-30
 
 HighScore
 - business-product outcomes
