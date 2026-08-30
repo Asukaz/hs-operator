@@ -49,7 +49,17 @@ Agents read the active canonical data model defined in [`NOTION_OPERATING_MODEL.
 
 Runtime bindings must use active database containers or linked views reachable from the stable front doors. Never bind an Agent to a deleted Archive database, a trashed database container, a stale legacy Tasks URL, or a surviving data source whose container is deleted.
 
-During the Notion repair, the stable front-door URLs above remain canonical. Backend database URLs must be added here only after the repaired containers and views are verified.
+The repaired runtime bindings were verified on 2026-08-30:
+
+| Canonical database | Active database container | Data source |
+|---|---|---|
+| Contexts | `https://app.notion.com/p/2734af3cb56d4933995847776324b95e` | `collection://a892b1c5-9de4-4fa5-809b-9403c49f3ee5` |
+| Product Records | `https://app.notion.com/p/a3f5a61d442a4937a8b65687fdf9a4b9` | `collection://d35f75ef-2d95-4342-95e8-68e214d414f7` |
+| Projects | `https://app.notion.com/p/ed7a7f63687945f68a9842e43aa1a75d` | `collection://52fb997f-fc2c-4845-9d6b-0b3ac36aa625` |
+| Tasks | `https://app.notion.com/p/fcec5ec7b77f4f3d8e7dd29d6f901469` | `collection://a78831d2-50a6-4df6-99dc-1a57bcd26e69` |
+| Weeks | `https://app.notion.com/p/2b354aa923674ab88e538c371d88ab60` | `collection://1f6ead3d-3552-4341-93d0-14929967063b` |
+
+Agents should normally enter through the stable front doors above and use these backend bindings only for direct structured queries. Product and project scopes are resolved through the `Context` relation; Tasks resolve context through their related Project.
 
 ## Common startup contract
 
