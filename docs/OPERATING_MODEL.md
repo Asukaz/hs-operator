@@ -119,11 +119,13 @@ flowchart TB
 
 ## Information model
 
-Every Product-management and Project-management record should identify its product context:
+Every Product-management and Project-management record must relate to one operating context:
 
 - `HighScore`
 - `HS Operator`
 - `Portfolio`
+
+This must be a real Notion relation to the canonical Contexts database, not a copied text value, select-only label, or formula-generated link. The full database and view contract is defined in [`NOTION_OPERATING_MODEL.md`](NOTION_OPERATING_MODEL.md).
 
 ### GitHub
 
@@ -155,6 +157,8 @@ ChatGPT management Agents consume the GitHub role contract and the relevant live
 ## Planning model
 
 HighScore and HS Operator can have work in the same calendar week, but they must be visible as separate product streams.
+
+A planning cycle is one authoritative Monday-to-Sunday Week record with absolute dates. Projects and Tasks relate to that Week; they do not repeat the week name as free text.
 
 The HS Product/Project Agents do not absorb Operator Platform work. The Operator Product/Project Agents do not decide or schedule HighScore customer-product work.
 
